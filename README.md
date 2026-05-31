@@ -91,15 +91,6 @@ Seed includes 3 doctors, 5 patients, and 10 appointments.
 | GET | `/api/reports/by-status` | Auth |
 | GET | `/api/reports/monthly-count` | Auth |
 
-## Design System
 
-Hospital theme: **Deep Teal** (#0D5C63) + **Soft Coral** (#FF6B6B) + **Bone White** (#F9F6F0)
 
-- Collapsible icon rail navigation (desktop) + bottom tab bar (mobile)
-- Calendar-first dashboard with appointment timeline
-- Dark mode support via CSS variables
-- Custom toast notifications, skeleton loaders, bento-box KPI cards
 
-## License
-
-Built for educational purposes — UBUZIMA HEALTH LTD practical prep.
