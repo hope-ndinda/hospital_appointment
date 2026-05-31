@@ -1,0 +1,81 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --color-bg: #F9F6F0;
+  --color-bg-secondary: #FFFFFF;
+  --color-text: #05282C;
+  --color-text-muted: #2D8A94;
+  --color-border: rgba(13, 92, 99, 0.12);
+  --color-primary: #0D5C63;
+  --color-accent: #FF6B6B;
+  --color-card: #FFFFFF;
+  --color-rail: rgba(255, 255, 255, 0.85);
+}
+
+.dark {
+  --color-bg: #03171A;
+  --color-bg-secondary: #05282C;
+  --color-text: #F9F6F0;
+  --color-text-muted: #8FC9CF;
+  --color-border: rgba(143, 201, 207, 0.15);
+  --color-primary: #59ADB7;
+  --color-accent: #FF8585;
+  --color-card: #08393E;
+  --color-rail: rgba(8, 57, 62, 0.95);
+}
+
+@layer base {
+  body {
+    @apply font-body antialiased;
+    background-color: var(--color-bg);
+    color: var(--color-text);
+  }
+
+  * {
+    @apply border-[var(--color-border)];
+  }
+}
+
+@layer utilities {
+  .text-balance {
+    text-wrap: balance;
+  }
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: var(--color-primary);
+  border-radius: 3px;
+  opacity: 0.5;
+}
+
+/* Skeleton shimmer */
+.skeleton {
+  @apply relative overflow-hidden bg-teal-100 dark:bg-teal-800/30 rounded-xl;
+}
+.skeleton::after {
+  content: '';
+  @apply absolute inset-0;
+  background: linear-gradient(90deg, transparent, rgba(255,255,255,0.4), transparent);
+  animation: shimmer 1.5s infinite;
+}
+@keyframes shimmer {
+  0% { transform: translateX(-100%); }
+  100% { transform: translateX(100%); }
+}
+
+/* Print styles for appointment slip */
+@media print {
+  body * { visibility: hidden; }
+  .print-slip, .print-slip * { visibility: visible; }
+  .print-slip { position: absolute; left: 0; top: 0; width: 100%; }
+}
